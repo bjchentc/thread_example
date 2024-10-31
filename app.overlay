@@ -1,0 +1,20 @@
+
+/ {
+        chosen {
+                zephyr,console = &uart2;
+                zephyr,shell-uart = &uart2;
+                ec,keyboard = &kbd;
+        };
+};
+
+/* redefine reg property for SoC has 128k dlm */
+&sram0 {
+    /delete-property/ reg;
+    reg = <0x800000 DT_SIZE_K(128)>;
+};
+
+&uart2 {
+        status = "okay";
+        current-speed = <115200>;
+        clock-frequency = <1843200>;
+};
